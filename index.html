@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerco Z · Panzer Studios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 35%,#1d2b26,transparent 72%),#0b100f;color:#eef2e8;font:16px 'Segoe UI',sans-serif;min-height:100svh;display:grid;place-items:center;--green:#c0fa58;--line:#39443e}
+main{width:min(96%,1340px);padding:18px 0}header,.row,footer,.stats,.tools,.stat,button,h1{display:flex;align-items:center}header,.row,footer{justify-content:space-between;gap:10px}
+header{padding:0 0 18px}h1,h2,p{margin:0}h1,h2,button,.stat{font-family:Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:1px}h1{font-size:clamp(28px,3.2vw,48px);transform:skew(-6deg)}h1 b{color:var(--green);margin-left:6px;font-weight:400}h1 svg{margin-right:14px;width:1em}
+.stats{gap:clamp(20px,5vw,80px)}.stat{font-size:26px;gap:10px;line-height:1.1}.stat svg{width:26px}.stat small{display:block;margin-bottom:4px}
+small,footer,.label{font:bold 12px Consolas,monospace;letter-spacing:1.3px;color:#a6b5ad;text-transform:uppercase}
+button{border:1px solid var(--line);border-radius:6px;cursor:pointer;color:inherit;background:#202a26;justify-content:center;font-size:18px;gap:8px;padding:12px;transition:.12s}
+button:hover:enabled,button:focus-visible{border-color:var(--green);filter:brightness(1.14)}button:disabled{cursor:default;opacity:.55}
+.tools{gap:8px}.tools button{width:46px;height:44px;padding:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,23vw,320px);gap:16px}
+#field,aside{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#151e1b}
+#field{position:relative;align-self:center;box-shadow:0 10px 35px #0004}
+canvas{display:block;image-rendering:pixelated}#map{width:100%;cursor:crosshair;touch-action:manipulation}
+aside{display:flex;flex-direction:column;padding:clamp(12px,1.5vw,22px);gap:14px}
+h2{font-size:23px}#cards{display:grid;gap:10px}.card{text-align:left;justify-content:start;padding:8px;gap:10px;min-height:clamp(68px,6.6vw,94px)}.card span{flex:1}.card i{display:block;font:13px 'Segoe UI';color:#bac6bd;letter-spacing:0;margin-top:4px}.card strong,#upgrade,#sell{font: bold 16px Consolas;color:#ffce60;letter-spacing:0}.card canvas{width:24%}.card.active{border-color:var(--green);background:#303e25;box-shadow:inset 3px 0 var(--green)}.active span{color:var(--green)}
+#hint{font-size:14px;line-height:1.45;color:#cad5cd}#actions{display:flex;gap:6px}#actions button{padding:8px 4px;flex:1;font-size:13px}
+#start,#again{background:var(--green);color:#182012;border:0;font-size:22px;min-height:54px;box-shadow:inset 0 -4px #0003;margin-top:auto}
+#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:14px;background:#08100edb}
+#overlay h2{font-size:clamp(28px,4vw,58px);color:var(--green)}
+[hidden]{display:none!important}footer{margin-top:16px;font-size:11px}footer span:first-child{color:#c3d0c8}
+@media(max-width:970px){.layout{grid-template-columns:1fr}aside{gap:10px}#cards{grid-template-columns:repeat(3,1fr)}.card{font-size:16px}.stats{gap:15px}.stat{font-size:20px}.stat svg{width:20px}footer span:last-child{display:none}}
+@media(max-width:720px){header{flex-wrap:wrap;padding-bottom:10px}.stats{order:3;width:100%;justify-content:space-around}.tools button{height:36px;width:38px}.layout{gap:8px}main{padding:8px 0}.card{flex-direction:column;gap:2px;font-size:14px;padding:5px}.card canvas{width:52px}.card i{display:none}#cards{gap:6px}h2{font-size:18px}#start{min-height:42px;padding:8px}footer{font-size:9px}small{font-size:10px}}
+</style>
+<main>
+<header><h1><svg viewBox="0 0 32 32"><path fill="#c0fa58" d="M7 2h18v3h4v4h2v12h-5v5h-4v4h-4v-5h-4v5h-4v-4H6v-5H1V9h2V5h4Z"/><path fill="#131a16" d="M5 11l9 3v5H5zm22 0-9 3v5h9zM14 23l2-4 2 4z"/></svg>CERCO <b>Z</b></h1>
+<div class="stats">
+<div class="stat"><svg viewBox="0 0 24 24"><path fill="#ff7770" d="M2 3h7v2h2v2h2V5h2V3h7v2h2v7L12 23 0 12V5h2Z"/></svg><div><small>Base</small><span id="hp"></span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24"><path fill="#ffce60" d="M6 1h12v3h3v3h2v10h-2v3h-3v3H6v-3H3v-3H1V7h2V4h3Z"/><path fill="#926331" d="M9 6h6v12H9z"/></svg><div><small>Créditos</small><span id="cash"></span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24" fill="#bffa54"><path d="M0 10V5l12-5 12 5v5L12 5zm0 8v-5l12-5 12 5v5l-12-5zM7 20l5-3 5 3-5 3z"/></svg><div><small>Onda</small><span id="wave"></span></div></div>
+</div>
+<div class="tools"><button id="speed" title="Velocidade (F)">1×</button><button id="pause" title="Pausar (Espaço)" aria-label="Pausar">Ⅱ</button><button id="restart" aria-label="Reiniciar" title="Reiniciar">↻</button></div></header>
+<div class="layout"><div id="field"><canvas id="map" width="1000" height="600" aria-label="Mapa da floresta. Toque em uma plataforma marcada com mais para construir."></canvas>
+<div id="overlay" hidden><h2 id="title"></h2><p id="summary"></p><button id="again"></button><button id="cancel" hidden>VOLTAR</button></div></div>
+<aside><div class="row"><h2>ARSENAL</h2><small id="count"></small></div>
+<div id="cards"></div><p id="hint" aria-live="polite"></p><div id="actions" hidden><button id="upgrade"></button><button id="sell"></button></div>
+<button id="start"></button></aside></div>
+<footer><span>▰▰▰ &nbsp; SETOR 01 &nbsp; / &nbsp; FLORESTA NORTE</span><span>1–3 &nbsp; TORRES &nbsp; · &nbsp; ESPAÇO &nbsp; PAUSA &nbsp; · &nbsp; F &nbsp; VELOCIDADE</span></footer>
+</main>
+<script src="game.js"></script><script src="map.js"></script><script src="ui.js"></script>
+</html>
