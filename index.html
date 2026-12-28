@@ -24,7 +24,89 @@ h2{font-size:23px}#cards{display:grid;gap:10px}.card{text-align:left;justify-con
 [hidden]{display:none!important}footer{margin-top:16px;font-size:11px}footer span:first-child{color:#c3d0c8}
 @media(max-width:970px){.layout{grid-template-columns:1fr}aside{gap:10px}#cards{grid-template-columns:repeat(3,1fr)}.card{font-size:16px}.stats{gap:15px}.stat{font-size:20px}.stat svg{width:20px}footer span:last-child{display:none}}
 @media(max-width:720px){header{flex-wrap:wrap;padding-bottom:10px}.stats{order:3;width:100%;justify-content:space-around}.tools button{height:36px;width:38px}.layout{gap:8px}main{padding:8px 0}.card{flex-direction:column;gap:2px;font-size:14px;padding:5px}.card canvas{width:52px}.card i{display:none}#cards{gap:6px}h2{font-size:18px}#start{min-height:42px;padding:8px}footer{font-size:9px}small{font-size:10px}}
-</style>
+body{background:radial-gradient(ellipse at top,#314633,transparent 70%),#101d1c;color:#fff2c8;--green:#c4f564;--line:#766043}
+h1{font-size:clamp(30px,3.6vw,52px);text-shadow:0 3px #ab6c37,0 6px #191815,3px 6px #191815}
+h1 b{text-shadow:0 3px #4e7936,0 6px #161814}
+h1 svg{filter:drop-shadow(0 4px #17251a)}
+.stats{background:#101c1a99;border-radius:5px;padding:10px 22px;gap:clamp(26px,4vw,70px);box-shadow:0 2px #ffffff15,inset 0 2px #080e0f44}
+.stat small,footer,footer span:first-child{color:#a9c3a8}
+button{background:#46382d;border-radius:4px;box-shadow:inset 0 2px #ffffff22,inset 0 -4px #0003,0 2px #141612}
+#field,aside{border:3px solid #9e7145;border-radius:6px;box-shadow:0 0 0 3px #201a14,0 8px 0 #110f0c99,0 15px 32px #0003}
+aside{background:repeating-linear-gradient(0deg,transparent 0 34px,#281d1960 34px 36px,#ffffff05 36px 38px),linear-gradient(#503828,#34271f);gap:12px;padding:clamp(10px,1.2vw,18px)}
+.row{padding:0 4px;text-shadow:0 2px #201912}
+aside small{color:#e7bb80}
+.card{background:#2b221d;border:2px solid #725239;gap:8px;padding:6px;min-height:clamp(72px,6.6vw,92px)}
+.card.active{background:#48331f;border-color:#ffc85d;box-shadow:inset 0 0 0 2px #8d5d2a,0 3px #241912}
+.active span{color:#ffda74}
+.card i,#hint{color:#e7d3b4}
+.card canvas{width:29%}
+.card strong{display:flex;align-items:center;gap:4px}
+.card strong:before{content:'';width:8px;height:10px;background:#cb792b;border:2px solid #ffcf48;box-shadow:inset 2px 0 #ffeb89,0 2px #703f23;border-radius:40%}
+#actions{position:absolute;gap:3px;padding:4px;background:#211916;border:2px solid #d69c51;border-radius:6px;width:168px}
+#actions button{font-size:12px;letter-spacing:0;min-height:36px}
+#upgrade{color:#c8f782}
+.threat{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:8px;background:#20161188;border-radius:4px;color:#ffbc84;font-size:14px}
+#start,#again{margin-top:0;background:linear-gradient(#c7f46a 0 48%,#addb4e 48%);box-shadow:inset 0 3px #e3ffa7,inset 0 -5px #699330,0 3px #211612;text-shadow:0 1px #fff6}
+@media(max-width:1120px){.card{font-size:16px;gap:5px}.card i{font-size:12px}.card strong{font-size:14px}}
+@media(max-width:720px){.stats{padding:6px 10px}.card canvas{width:58px}.card{font-size:14px;gap:2px}.threat{padding:4px 8px}aside{gap:7px}main{width:94%}}
+#squad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#squad button{padding:5px;min-height:60px;letter-spacing:.5px;text-align:left;font-size:17px}
+#squad canvas{width:46px;height:46px}
+#squad small{display:block;font-size:11px;letter-spacing:0;color:#ffcb78}
+#squad .chosen{border-color:var(--green);background:#344829}
+#squad .aim{outline:2px solid #ffc34d}
+#squad em{font-style:normal;font-size:27px;color:#ffe178}
+#actions{width:164px;flex-wrap:wrap}#actions button{flex:1 0 45%}
+#actions #sell{color:#ffd990}
+#campaign{color:#ffd77e;font-size:16px;padding:8px}
+dialog{width:min(920px,95vw);border:3px solid #b2874c;background:#17251e;color:#fff1c4;padding:22px;border-radius:8px}
+dialog::backdrop{background:#090f0ee8}
+#routes{display:flex;gap:16px;margin:22px 0}
+#routes button{flex-direction:column;min-width:0;flex:1;padding:6px 6px 14px}
+#routes canvas{width:100%;border-radius:3px}
+#routes small{color:#ffdc7f;letter-spacing:0}
+#routes button:disabled{filter:grayscale(.9)}
+#boss{position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#271818dd;padding:5px 12px;border-bottom:4px solid #ff634a;font:bold 13px Consolas;pointer-events:none;white-space:nowrap}
+#hint{min-height:42px}
+#sound{font: bold 12px Consolas;letter-spacing:0}
+@media(min-width:971px){main{width:min(96%,1340px,calc(155vh + 95px))}aside{gap:9px}.card{min-height:62px;padding:4px 7px}header{padding-bottom:12px}}
+@media(max-width:720px){#squad{gap:4px;margin-top:9px}#squad button{flex-direction:column;text-align:center;gap:0;font-size:13px;padding:3px 1px}#squad small{font-size:10px}#squad canvas{width:33px;height:33px}#squad em{font-size:23px;line-height:33px}#campaign{font-size:12px}#hint{min-height:0}#routes{flex-direction:column}#routes button{display:grid;grid-template-columns:40% 1fr;font-size:16px;padding:6px}#routes canvas{grid-row:span 2}dialog{padding:12px}}
+#shuffle{padding:8px;font-size:14px;color:#ffda74}
+@media(max-width:720px){footer{flex-wrap:wrap}#shuffle{font-size:12px}}
+#field #actions{z-index:2;display:block;width:min(270px,96%);padding:8px;background:linear-gradient(#543922,#2a201b);border:2px solid #f2bc64;box-shadow:0 0 0 3px #241912,0 7px 14px #0008;animation:pop .14s ease-out}
+@keyframes pop{from{opacity:.3;scale:.96}}
+#actions .row{font:18px Impact, sans-serif;letter-spacing:.8px;text-transform:uppercase}
+#actions #dismiss{flex:none;padding:0;width:32px;min-height:30px;font:20px Arial}
+#options,#manage{display:flex;gap:5px;margin-top:5px}
+#actions #options button,#actions #manage button{flex:1 1 0;min-width:0;font:14px Impact,sans-serif;letter-spacing:.4px;flex-direction:column;gap:2px;padding:5px 0;background:#201b18;min-height:44px}
+#options canvas{width:48px;height:48px}
+#actions #options button:is(:hover,:focus-visible):enabled{background:#594626;border-color:#ffcf60}
+#actions strong{font:bold 14px Consolas;color:#ffcf5b}
+#actions #manage #sell{color:#ffad94}
+#readout{font:bold 12px Consolas;color:#ffe2ab;margin-top:6px;text-align:center}
+#menu{color:#ffd983}
+#special{position:relative;overflow:hidden}
+#special:after{content:'';height:3px;position:absolute;left:0;bottom:0;background:#c4f564;width:var(--charge,0%);transition:width .2s}
+@media(max-width:720px){#field #actions{padding:5px}#options canvas{width:30px;height:30px}#actions .row{font-size:15px}.tools{gap:4px}.tools button{width:32px}#actions #options button{font-size:13px;flex-direction:row;flex-wrap:wrap}#readout{font-size:11px}#actions #options button canvas{display:none}}
+@media(max-width:720px){
+ #field #actions{padding:3px 5px}
+ #actions #dismiss{min-height:24px}
+ #actions #options button,#actions #manage button{flex-direction:column;flex-wrap:nowrap;min-height:39px;padding:2px 0;gap:0}
+ #readout,#options,#manage{margin-top:2px}
+ #readout{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#field #actions{animation:none}}
+#radio{background:#19251f;border-left:3px solid #bada79;padding:7px 10px;color:#f2efd5;font-size:13px;line-height:1.3}
+#radio small{display:block;margin-bottom:4px;color:#c2ed86;font-size:11px}
+#radio small:before{content:'▂▄▆ ';color:#ffcd6a}
+#hint{min-height:0;font-size:13px}
+@media(min-width:971px){aside{gap:7px}.card canvas{width:min(24%,54px)}#cards{gap:7px}#radio{min-height:88px}}
+@media(max-width:720px){#cards .card canvas{width:43px}#cards .card{min-height:0}#radio{padding:5px 8px}#radio small{margin-bottom:2px}}
+#dispatch{max-width:410px;line-height:1.4;padding:0 14px;color:#fff0ca}
+#overlay{overflow:auto;align-content:safe center;padding:8px}
+@media(max-width:720px){#overlay{gap:5px}#dispatch,#summary{font-size:13px}#overlay #again{min-height:36px;padding:5px;font-size:18px}}
+#training{background:#35291f;color:#ffdf92;padding:6px;border:1px solid #ac7845;border-radius:4px}
+</style><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="menu.css">
 <main>
 <header><h1><svg viewBox="0 0 32 32"><path fill="#c0fa58" d="M7 2h18v3h4v4h2v12h-5v5h-4v4h-4v-5h-4v5h-4v-4H6v-5H1V9h2V5h4Z"/><path fill="#131a16" d="M5 11l9 3v5H5zm22 0-9 3v5h9zM14 23l2-4 2 4z"/></svg>CERCO <b>Z</b></h1>
 <div class="stats">
@@ -32,13 +114,26 @@ h2{font-size:23px}#cards{display:grid;gap:10px}.card{text-align:left;justify-con
 <div class="stat"><svg viewBox="0 0 24 24"><path fill="#ffce60" d="M6 1h12v3h3v3h2v10h-2v3h-3v3H6v-3H3v-3H1V7h2V4h3Z"/><path fill="#926331" d="M9 6h6v12H9z"/></svg><div><small>Créditos</small><span id="cash"></span></div></div>
 <div class="stat"><svg viewBox="0 0 24 24" fill="#bffa54"><path d="M0 10V5l12-5 12 5v5L12 5zm0 8v-5l12-5 12 5v5l-12-5zM7 20l5-3 5 3-5 3z"/></svg><div><small>Onda</small><span id="wave"></span></div></div>
 </div>
-<div class="tools"><button id="speed" title="Velocidade (F)">1×</button><button id="pause" title="Pausar (Espaço)" aria-label="Pausar">Ⅱ</button><button id="restart" aria-label="Reiniciar" title="Reiniciar">↻</button></div></header>
-<div class="layout"><div id="field"><canvas id="map" width="1000" height="600" aria-label="Mapa da floresta. Toque em uma plataforma marcada com mais para construir."></canvas>
-<div id="overlay" hidden><h2 id="title"></h2><p id="summary"></p><button id="again"></button><button id="cancel" hidden>VOLTAR</button></div></div>
+<div class="tools"><button id="menu" aria-label="Menu" aria-haspopup="dialog" title="Menu (M)">☰</button><button id="sound" title="Alternar efeitos sonoros">SOM</button><button id="speed" title="Velocidade (F)">1×</button><button id="pause" title="Pausar (Espaço)" aria-label="Pausar">Ⅱ</button><button id="restart" aria-label="Reiniciar" title="Reiniciar">↻</button></div></header>
+<div class="layout"><div id="field"><canvas id="map" width="1000" height="600" aria-label="Mapa de defesa. Toque em uma plataforma marcada com mais para construir."></canvas>
+<div id="boss" hidden></div><div id="actions" hidden role="group" aria-labelledby="actionTitle"><div class="row"><span id="actionTitle"></span><button id="dismiss" aria-label="Fechar ações">×</button></div><div id="options"></div><div id="manage"><button id="upgrade"></button><button id="rapid" hidden></button><button id="sell"></button></div><div id="readout"></div></div>
+<div id="overlay" hidden><h2 id="title"></h2><p id="dispatch" hidden></p><p id="summary"></p><button id="again"></button><button id="cancel" hidden>VOLTAR</button></div></div>
 <aside><div class="row"><h2>ARSENAL</h2><small id="count"></small></div>
-<div id="cards"></div><p id="hint" aria-live="polite"></p><div id="actions" hidden><button id="upgrade"></button><button id="sell"></button></div>
-<button id="start"></button></aside></div>
-<footer><span>▰▰▰ &nbsp; SETOR 01 &nbsp; / &nbsp; FLORESTA NORTE</span><span>1–3 &nbsp; TORRES &nbsp; · &nbsp; ESPAÇO &nbsp; PAUSA &nbsp; · &nbsp; F &nbsp; VELOCIDADE</span></footer>
+<div id="cards"></div>
+<div id="radio" aria-live="polite"><small id="channel"></small><p id="transmission"></p></div>
+<p id="hint" aria-live="polite"></p>
+<select id="training" aria-label="Onda de treino" hidden></select><div class="threat"><small>Ameaça</small><strong id="intel"></strong></div><button id="start"></button></aside></div>
+<div id="squad">
+<button id="lia"><canvas width="68" height="68"></canvas><span>LIA<small>Precisão</small></span></button>
+<button id="bento"><canvas width="68" height="68"></canvas><span>BENTO<small>Granada</small></span></button>
+<button id="special"><em>✦</em><span>ESPECIAL<small id="cool"></small></span></button>
+<button id="block"><canvas width="90" height="90"></canvas><span>BARRICADA<small>60 créditos</small></span></button>
+</div>
+<footer><button id="campaign"></button><button id="shuffle" title="Sortear antes de posicionar qualquer defesa">⤨ NOVA ROTA</button><span>1–3 &nbsp; TORRES &nbsp; · &nbsp; ESPAÇO &nbsp; PAUSA &nbsp; · &nbsp; F &nbsp; VELOCIDADE</span></footer>
 </main>
-<script src="game.js"></script><script src="map.js"></script><script src="ui.js"></script>
-</html>
+<dialog id="world"><div class="row"><h2>CAMPANHA</h2><button id="close">VOLTAR</button></div>
+<div id="routes"></div><p id="saveInfo"></p></dialog>
+<script src="stages.js"></script><script src="audio.js"></script>
+<script src="game.js"></script><script src="map.js"></script><script src="sprites.js"></script><script src="ui.js"></script>
+<script src="menu.js"></script><dialog id="lobby" aria-label="Menu principal"><canvas id="vista" width="640" height="360" aria-hidden="true"></canvas><section id="screen"></section></dialog>
+<script src="vista.js"></script><script src="home.js"></script></html>

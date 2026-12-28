@@ -1,0 +1,45 @@
+#command{
+ width:min(408px,94vw);max-height:94dvh;padding:0;overflow:auto;
+ background:linear-gradient(#483325,#2c211b);
+ border:3px solid #c28e52;border-radius:7px;
+ box-shadow:0 0 0 4px #17110d,0 15px 50px #0009;
+}
+#command::backdrop{background:#06110dba}
+#command .cmd-scene{
+ position:relative;isolation:isolate;padding:16px 18px;min-height:126px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ border-bottom:3px solid #93663e;text-shadow:0 2px 1px #110e0b;
+}
+#command .cmd-scene canvas,#command .cmd-scene::before{
+ position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;
+}
+#command .cmd-scene::before{
+ content:"";z-index:-1;background:linear-gradient(90deg,#0a1713dc,transparent 85%),linear-gradient(transparent 46%,#121810ce);
+}
+#cmdTitle{font-size:40px;transform:skew(-6deg);text-shadow:0 3px #975c2f,0 6px #181610}
+#cmdTitle b{color:var(--green);font-weight:400;text-shadow:0 3px #43652c,0 6px #181610}
+#cmdRegion{font:bold 15px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
+#command .cmd-content{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#command .cmd-stats,#command [data-cmd=play],#cmdInfo{grid-column:1/-1}
+#command .cmd-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#211912;border-radius:4px;padding:10px 0}
+#command .cmd-stats div+div{border-left:1px solid #564333}
+#command small{display:block;font-size:11px;color:#edd2ad}
+#command .cmd-stats b{font:22px Impact,'Arial Narrow',sans-serif;letter-spacing:1px}
+#cmdCash{color:#ffcf58}
+#cmdBase{color:#ff9186}
+#cmdWave{color:var(--green)}
+#command button{min-height:46px;padding:6px 4px;font-size:clamp(14px,4vw,17px);letter-spacing:.6px;border-color:#987349}
+#command button:focus-visible{outline:2px solid #fff3bc;outline-offset:2px}
+#command [data-cmd=close]{position:absolute;right:10px;top:10px;min-height:42px;width:42px;font:bold 26px/1 Arial;background:#221e18eb}
+#command [data-cmd=play]{background:linear-gradient(#c7f46a 0 48%,#addb4e 48%);color:#1e2c11;box-shadow:inset 0 3px #e3ffa7,inset 0 -5px #699330,0 3px #211612;font-size:21px;min-height:52px}
+#cmdInfo{font:13px 'Segoe UI',sans-serif;text-align:center;color:#ecdaba;margin-top:3px}
+@media(max-height:490px){
+ #command .cmd-scene{min-height:78px;padding:6px 12px}
+ #cmdTitle{font-size:28px}
+ #command .cmd-content{padding:9px;gap:6px}
+ #command .cmd-stats{padding:3px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #command[open]{animation:cmdIn .14s ease-out}
+ @keyframes cmdIn{from{opacity:.3;transform:translateY(7px) scale(.98)}}
+}

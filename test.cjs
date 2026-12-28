@@ -2,6 +2,7 @@
 // Execute com node Games/Cerco/test.cjs. Sem DOM, rede ou temporizadores.
 const assert = require('node:assert/strict');
 global.window = global;
+require('./stages.js');
 require('./game.js');
 const g = global.game;
 
